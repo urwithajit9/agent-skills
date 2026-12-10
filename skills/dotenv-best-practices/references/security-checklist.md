@@ -20,7 +20,7 @@ should never block a commit.
 # .pre-commit-config.yaml - evnx (needs evnx installed; see the evnx-cli skill)
 repos:
   - repo: https://github.com/urwithajit9/evnx
-    rev: v0.16.0          # use a release tag; `evnx scan hook install` is the no-framework option
+    rev: v0.16.1          # use a release tag; `evnx scan hook install` is the no-framework option
     hooks:
       - id: evnx-scan-installed
 ```

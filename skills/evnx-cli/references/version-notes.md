@@ -1,6 +1,6 @@
 # evnx version notes
 
-**Rows up to evnx 0.16.0, the version the evnx-cli skill is pinned to.** One row per change an
+**Rows up to evnx 0.16.1, the version the evnx-cli skill is pinned to.** One row per change an
 agent should know, newest first, from the evnx CHANGELOG. If the installed evnx is older than a
 row, that row's behaviour is missing: say so, and do not rely on it. If it is newer than the last
 row, read `evnx <command> --help` and the

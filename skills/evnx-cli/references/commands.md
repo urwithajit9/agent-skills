@@ -1,6 +1,6 @@
 # evnx commands
 
-**Generated from evnx 0.16.0** by `scripts/gen-commands.mjs` from `evnx commands --json`. Do not edit by hand: run the script. If the installed evnx is another version, its `evnx <command> --help` and `evnx commands --json` win over this file.
+**Generated from evnx 0.16.1** by `scripts/gen-commands.mjs` from `evnx commands --json`. Do not edit by hand: run the script. If the installed evnx is another version, its `evnx <command> --help` and `evnx commands --json` win over this file.
 
 Build features: `backup`, `cloud`, `migrate`, `net`. A build without `cloud`, `migrate` or `backup` (a plain `cargo install evnx`) lacks those commands; `evnx commands` says what a build has. Hidden flags and commands are left out.
 
@@ -40,7 +40,7 @@ Interactive project setup — the template, .env and the .evnx.toml contract
 
 ### `evnx add [SUBCOMMAND]`
 
-Add environment variables to existing .env files
+Add environment variables to existing .env files.
 
 - Flags: `--list`, `--env-name <NAME>`, `--example <FILE>`, `--no-template`, `-C/--dir <DIR>`, `-y/--yes`, `-n/--dry-run`, `--json`, `--format pretty|json`
 - Exit: 0, 2, 4
@@ -115,7 +115,7 @@ Print one variable's value, without sourcing the file
 
 Check .env against .env.example, find issues
 
-- Flags: `--env-name <NAME>`, `--input-format dotenv|json`, `--strict`, `--fix`, `--rotate-weak-secrets`, `--json`, `--exit-zero`, `--ignore <IGNORE>`, `--no-formats`, `--fail-on error|warning`, `--env <FILE>`, `--example <FILE>`, `--format pretty|json|github`, `-n/--dry-run`, `-y/--yes`
+- Flags: `--env-name <NAME>`, `--input-format dotenv|json`, `--strict`, `--fix`, `--rotate-weak-secrets`, `--json`, `--exit-zero`, `--ignore <IGNORE>`, `--no-formats`, `--fail-on error|warning`, `--skip-without-env`, `--env <FILE>`, `--example <FILE>`, `--format pretty|json|github`, `-n/--dry-run`, `-y/--yes`
 - Exit: 0, 1, 2
 - Removed spellings (exit 2): `--format text` → `--format pretty`, `--format github-actions` → `--format github`
 - Docs: https://docs.evnx.dev/cli/commands/validate
@@ -161,6 +161,7 @@ Add a rule pack: a catalogue name, an https URL, or a path
 
 - Flags: `--from evnx|gitleaks`, `--personal`
 - Exit: 0, 2
+- Network: local-with-network
 - Removed spellings (exit 2): `--format` → `--from`
 
 #### `evnx scan rules update [NAME]`
@@ -169,6 +170,7 @@ Fetch added packs again, show the rules added and removed, and ask before replac
 
 - Flags: `--personal`, `-y/--yes`
 - Exit: 0, 2, 4
+- Network: local-with-network
 
 #### `evnx scan rules remove <NAME>`
 
@@ -225,7 +227,7 @@ Keep .env and .env.example in sync
 
 Give .env files the template's sections, comments and key order, keeping their values
 
-- Flags: `--example <FILE>`, `--env <FILE>`, `--env-name <NAME>`, `-n/--dry-run`, `--check`, `--format pretty|json`, `--json`, `--no-backup`
+- Flags: `--example <FILE>`, `--env <FILE>`, `--env-name <NAME>`, `-n/--dry-run`, `--check`, `--format pretty|json`, `--json`, `--no-backup`, `--skip-without-env`
 - Exit: 0, 1, 2
 - Docs: https://docs.evnx.dev/cli/commands/align
 
@@ -233,7 +235,7 @@ Give .env files the template's sections, comments and key order, keeping their v
 
 Check .env files, Git config, project structure, and security
 
-- Flags: `--fix`, `--all`, `--strict`, `--skip-without-env`, `-C/--dir <DIR>`, `--format pretty|json`, `--json`
+- Flags: `--fix`, `-y/--yes`, `--all`, `--strict`, `--skip-without-env`, `-C/--dir <DIR>`, `--format pretty|json`, `--json`
 - Exit: 0, 1, 2
 - Removed spellings (exit 2): `--path` → `-C/--dir`, `--format text` → `--format pretty`
 - Docs: https://docs.evnx.dev/cli/commands/doctor
@@ -309,7 +311,7 @@ Declare what each variable is: required, format, secret
 
 Generate a first contract from this project, or from named components
 
-- Flags: `--with <WITH>`, `--stdout`, `--merge`, `--env <FILE>`, `--env-name <NAME>`, `--example <FILE>`
+- Flags: `--with <WITH>`, `-n/--stdout`, `--merge`, `--no-hints`, `--env <FILE>`, `--env-name <NAME>`, `--example <FILE>`
 - Exit: 0, 2
 
 #### `evnx spec check`
@@ -778,7 +780,7 @@ Leave a vault that was shared with you
 
 ### `evnx cloud <SUBCOMMAND>`
 
-Sync encrypted .env files with evnx cloud.
+Sync encrypted .env files with evnx cloud
 
 - Flags: `--server <URL>`
 - Exit: 0, 1, 2, 4, 10, 11, 12, 13, 14, 15; then the command's own code (128+n if signal n killed it)
@@ -888,7 +890,7 @@ Show whether this machine is set up for cloud sync
 
 ### `evnx platform <SUBCOMMAND>`
 
-Compare or sync .env with a hosting platform's variables (Vercel).
+Compare or sync .env with a hosting platform's variables (Vercel)
 
 - Exit: 0, 1, 2, 4, 10, 11, 13, 14, 15
 - Network: local-with-network

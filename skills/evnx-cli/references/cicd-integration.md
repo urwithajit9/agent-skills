@@ -1,6 +1,6 @@
 # evnx in CI/CD
 
-**Written against evnx 0.16.0 - confirm flags with `evnx <cmd> --help`.** Sources: the evnx
+**Written against evnx 0.16.1 - confirm flags with `evnx <cmd> --help`.** Sources: the evnx
 README and `.pre-commit-hooks.yaml` at https://github.com/urwithajit9/evnx (tag `v0.16.0`),
 https://docs.evnx.dev. The evnx-action inputs below come from the action's `action.yml` and were
 not re-checked against this release; read its README before relying on one.
@@ -53,7 +53,7 @@ evnx doctor --strict --json                       # setup checks; needs an env f
     fetch-depth: 0                         # for scan --history
 - name: Install evnx
   env:
-    EVNX_VERSION: "0.16.0"
+    EVNX_VERSION: "0.16.1"
     EVNX_INSTALL_DIR: ${{ github.workspace }}/.evnx-bin
     GH_TOKEN: ${{ github.token }}          # lets the installer check build provenance with gh
   run: |
@@ -73,7 +73,7 @@ before installing. Release archives are built with every feature.
   with:
     command: scan
     format: github          # inline PR annotations
-    version: v0.16.0        # pin the CLI
+    version: v0.16.1        # pin the CLI
 ```
 
 | Input | Meaning | Default |
@@ -128,7 +128,7 @@ Hooks come from the evnx repository's `.pre-commit-hooks.yaml` and work with
 ```yaml
 repos:
   - repo: https://github.com/urwithajit9/evnx
-    rev: v0.16.0
+    rev: v0.16.1
     hooks:
       - id: evnx-scan-installed
       - id: evnx-spec-check
@@ -160,9 +160,9 @@ once, logged in `.git/evnx/bypass.log`. Ask the user before any bypass.
 Same gates. Install the pinned version from the channel the runner has:
 
 ```bash
-curl -fsSL https://evnx.dev/install.sh | EVNX_VERSION=0.16.0 bash
-npm install -g @evnx/cli@0.16.0
-pip install evnx==0.16.0
+curl -fsSL https://evnx.dev/install.sh | EVNX_VERSION=0.16.1 bash
+npm install -g @evnx/cli@0.16.1
+pip install evnx==0.16.1
 ```
 
 Use `--json` for machines and `--format github` only on GitHub. GitLab's `reports: sast:` takes

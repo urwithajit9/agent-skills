@@ -22,7 +22,7 @@ npx skills add urwithajit9/agent-skills/tree/main/skills/evnx-cli
 
 ## Skills track evnx releases
 
-Currently written against **evnx 0.16.0**.
+Currently written against **evnx 0.16.1**.
 
 The `evnx-cli` skill is pinned to the evnx version it was written and checked against:
 `metadata.evnx_version` in [`skills/evnx-cli/SKILL.md`](./skills/evnx-cli/SKILL.md), repeated in
@@ -34,9 +34,9 @@ The pin rule the skill gives the agent: run `evnx --version` first, then
 
 - **same version as the pin:** follow the skill;
 - **not installed:** say what it will run, then install exactly the pinned version
-  (`curl -fsSL https://evnx.dev/install.sh | EVNX_VERSION=0.16.0 bash`,
-  `npm install -g @evnx/cli@0.16.0`, `pipx install evnx==0.16.0` or `pip install evnx==0.16.0`,
-  `cargo install evnx --version 0.16.0 --locked --all-features`); Homebrew installs the latest
+  (`curl -fsSL https://evnx.dev/install.sh | EVNX_VERSION=0.16.1 bash`,
+  `npm install -g @evnx/cli@0.16.1`, `pipx install evnx==0.16.1` or `pip install evnx==0.16.1`,
+  `cargo install evnx --version 0.16.1 --locked --all-features`); Homebrew installs the latest
   release only;
 - **older than the pin:** never replace it on its own; say what the skill relies on that the
   installed version lacks (from `references/version-notes.md`) and suggest the pinned upgrade;

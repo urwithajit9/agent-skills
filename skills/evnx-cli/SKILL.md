@@ -13,8 +13,8 @@ description: >
 license: MIT
 metadata:
   author: urwithajit9
-  version: "3.0.0"
-  evnx_version: "0.16.0"
+  version: "3.1.0"
+  evnx_version: "0.16.1"
   homepage: https://docs.evnx.dev
   repository: https://github.com/urwithajit9/agent-skills
 ---
@@ -31,7 +31,7 @@ was checked against, and in the binary itself.
 
 ## Step one: check the version
 
-This skill was written and checked against **evnx 0.16.0** (the pin, also `metadata.evnx_version`).
+This skill was written and checked against **evnx 0.16.1** (the pin, also `metadata.evnx_version`).
 Before any other evnx command, once per session, run:
 
 ```bash

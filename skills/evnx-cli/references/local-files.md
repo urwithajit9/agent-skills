@@ -1,6 +1,6 @@
 # evnx on local files - set up, edit, check
 
-**Written against evnx 0.16.0 - confirm with `evnx <command> --help`.** Flags per command:
+**Written against evnx 0.16.1 - confirm with `evnx <command> --help`.** Flags per command:
 [commands.md](commands.md).
 
 ## Which files a command reads
