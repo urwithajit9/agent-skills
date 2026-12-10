@@ -1,6 +1,6 @@
 # evnx on local files - set up, edit, check
 
-**Written against evnx 0.16.0 - confirm with `evnx <command> --help`.** Flags per command:
+**Written against evnx 0.16.1 - confirm with `evnx <command> --help`.** Flags per command:
 [commands.md](commands.md).
 
 ## Which files a command reads
@@ -42,7 +42,9 @@ placeholders; the next step it prints is `evnx set --fill`.
   `--dry-run` and `evnx set NAME`. An agent shell has no terminal, so ask the user to run
   `evnx set --fill` themselves. Never ask them to paste a secret into the chat.
 - `set` keeps the line's position, comments, `export` and quoting, writes atomically, and keeps
-  one `.bak` (`evnx undo .env` swaps it back). It touches no template, contract or `.gitignore`.
+  one `.bak` (`evnx undo .env` swaps it back). A new name fills its `# NAME=` placeholder (the
+  line `align` writes) in place when there is exactly one, else it is appended. It touches no
+  template or contract; in a git repository it adds `*.bak` to `.gitignore` when not covered.
   Replacing a value asks first: `--yes` after you have said what changes. A value on the command
   line works but stays in shell history; evnx warns.
 - `get` refuses a secret-looking name without `--reveal` (exit 4), even into a pipe. Do not add
@@ -63,7 +65,10 @@ placeholders; the next step it prints is `evnx set --fill`.
 | Is it gone everywhere? | `evnx remove OLD_NAME --check` |
 
 - `add` writes the value to `.env` and a placeholder to `.env.example` (`--no-template` writes
-  only the env file).
+  only the env file). A `# NAME=` placeholder in `.env` is filled in place; `.env` gets a `.bak`.
+- `init`, `add` and `spec init` write commented-out suggestions under each `[vars.NAME]` in
+  `.evnx.toml` (`# format = "url"`, `# secret = true`). They change nothing until uncommented;
+  `[spec] hints = false` or `spec init --no-hints` leaves them out.
 - `add import` reads `.env`, `.properties`, INI, JSON, YAML (flat, nested with `__`, a
   Kubernetes Secret, compose `environment:`, GitHub Actions `env:`), CSV and `web.config`.
   Names become UPPER_SNAKE (`app.log_level` becomes `APP__LOG_LEVEL`). `--from` names the
@@ -88,10 +93,17 @@ placeholders; the next step it prints is `evnx set --fill`.
 - `validate` exits 1 on errors (placeholders, missing required names, a forward `${VAR}`
   reference); URL, port and email checks are warnings unless `--fail-on warning`. Its next
   steps name `evnx set --fill` for placeholders. `--fix --dry-run` previews repairs.
+- A secret-looking name under a public prefix (`NEXT_PUBLIC_`, `VITE_`, `REACT_APP_`, ...) is a
+  `public_secret_name` warning whatever its value: the framework ships it to the browser. Rename
+  it rather than `--ignore public_secret_name`; a real-looking value there is the
+  `public_secret` error.
 - `sync` only adds names: `--direction forward` (or `--to example`) adds to the template with
-  placeholders, `--direction reverse` (`--to env`) adds to `.env`; `--yes` writes without asking;
-  `--prune` removes stale template names.
-- `align` gives env files the template's sections, comments and order without touching values.
+  placeholders, `--direction reverse` (`--to env`) adds to `.env` (filling `# NAME=` placeholders
+  in place); `--yes` writes without asking; `--prune` removes stale template names.
+- `align` gives env files the template's sections, comments and order without touching values;
+  a name the file lacks becomes `# NAME=`. `align --check` writes nothing (exit 1 when out of
+  order). It refuses a move that would break a `${VAR}` reference (exit 2).
+- Commands that edit an env file refuse a read-only one (exit 2, nothing changed).
 
 ## Undo
 

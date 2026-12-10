@@ -1,7 +1,7 @@
 # evnx in CI/CD
 
-**Written against evnx 0.16.0 - confirm flags with `evnx <cmd> --help`.** Sources: the evnx
-README and `.pre-commit-hooks.yaml` at https://github.com/urwithajit9/evnx (tag `v0.16.0`),
+**Written against evnx 0.16.1 - confirm flags with `evnx <cmd> --help`.** Sources: the evnx
+README and `.pre-commit-hooks.yaml` at https://github.com/urwithajit9/evnx (tag `v0.16.1`),
 https://docs.evnx.dev. The evnx-action inputs below come from the action's `action.yml` and were
 not re-checked against this release; read its README before relying on one.
 
@@ -18,7 +18,7 @@ not re-checked against this release; read its README before relying on one.
 - **No prompts in CI.** Pass explicit flags, `--yes` where a command would ask, and `--json`
   when a later step reads the result (check `run.version` in it).
 - **Do not use `--skip-without-env` in CI.** It is for hooks on a fresh clone; in CI a check that
-  never ran must not pass.
+  never ran must not pass. A skipped run with `--format json` prints `"skipped": true`.
 - Never echo secret values into logs. Avoid `--show-values`, `--values` and `get --reveal`.
 
 ## The usual gates
@@ -53,7 +53,7 @@ evnx doctor --strict --json                       # setup checks; needs an env f
     fetch-depth: 0                         # for scan --history
 - name: Install evnx
   env:
-    EVNX_VERSION: "0.16.0"
+    EVNX_VERSION: "0.16.1"
     EVNX_INSTALL_DIR: ${{ github.workspace }}/.evnx-bin
     GH_TOKEN: ${{ github.token }}          # lets the installer check build provenance with gh
   run: |
@@ -73,7 +73,7 @@ before installing. Release archives are built with every feature.
   with:
     command: scan
     format: github          # inline PR annotations
-    version: v0.16.0        # pin the CLI
+    version: v0.16.1        # pin the CLI
 ```
 
 | Input | Meaning | Default |
@@ -128,7 +128,7 @@ Hooks come from the evnx repository's `.pre-commit-hooks.yaml` and work with
 ```yaml
 repos:
   - repo: https://github.com/urwithajit9/evnx
-    rev: v0.16.0
+    rev: v0.16.1
     hooks:
       - id: evnx-scan-installed
       - id: evnx-spec-check
@@ -139,11 +139,12 @@ repos:
 |---|---|---|---|
 | `evnx-scan` | pre-commit | `evnx scan` on the staged paths | builds evnx from source (`language: rust`), version from `rev:` |
 | `evnx-scan-installed` | pre-commit | `evnx scan` on the staged paths | uses the `evnx` on `PATH`; fails if evnx is not installed |
-| `evnx-validate` | pre-commit | `evnx validate --strict` | when `.env` files change |
+| `evnx-validate` | pre-commit | `evnx validate --strict --skip-without-env` | when `.env` files change; a fresh clone with only the template passes |
 | `evnx-diff` | pre-commit | `evnx diff --fail-on missing --skip-without-env` | blocks when `.env` lacks a template key |
 | `evnx-sync` | pre-commit | `evnx sync --check --direction forward --skip-without-env` | blocks when `.env` has names the template lacks |
 | `evnx-sync-fix` | pre-commit | `evnx sync --yes --skip-without-env` | writes placeholders to the template; stage it and commit again |
 | `evnx-doctor` | pre-commit | `evnx doctor --skip-without-env` | fails on errors, not warnings |
+| `evnx-align` | pre-commit | `evnx align --check --skip-without-env` | when `.env*` change; writes nothing, fails when a file is out of the template's order (fix with `evnx align`) |
 | `evnx-spec-check` | pre-commit | `evnx spec check` | when `.evnx.toml` or `.env*` change; needs no `.env` |
 | `evnx-scan-push` | pre-push | `evnx scan --history` from `PRE_COMMIT_FROM_REF` to `PRE_COMMIT_TO_REF` (a new branch: what no remote has) | skip once with `SKIP=evnx-scan-push git push` |
 
@@ -160,9 +161,9 @@ once, logged in `.git/evnx/bypass.log`. Ask the user before any bypass.
 Same gates. Install the pinned version from the channel the runner has:
 
 ```bash
-curl -fsSL https://evnx.dev/install.sh | EVNX_VERSION=0.16.0 bash
-npm install -g @evnx/cli@0.16.0
-pip install evnx==0.16.0
+curl -fsSL https://evnx.dev/install.sh | EVNX_VERSION=0.16.1 bash
+npm install -g @evnx/cli@0.16.1
+pip install evnx==0.16.1
 ```
 
 Use `--json` for machines and `--format github` only on GitHub. GitLab's `reports: sast:` takes

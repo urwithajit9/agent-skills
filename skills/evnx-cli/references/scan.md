@@ -1,6 +1,6 @@
 # evnx scan - modes, results, accepting findings, hooks
 
-**Written against evnx 0.16.0 - confirm with `evnx scan --help` and `evnx scan hook --help`.**
+**Written against evnx 0.16.1 - confirm with `evnx scan --help` and `evnx scan hook --help`.**
 Docs: https://docs.evnx.dev/cli/commands/scan
 
 ## What to scan
@@ -110,7 +110,7 @@ Ways past a hook, each the user's call, never yours alone:
 
 ## JSON (`--json`)
 
-`run` header (`ruleset` is the rule-set id, e.g. `builtin@0.16.0`), then `schema_version: 3`,
+`run` header (`ruleset` is the rule-set id, e.g. `builtin@0.16.1`), then `schema_version: 3`,
 `findings[]` (exactly what fails the run), `allowed[]` and `known[]` when there are accepted
 findings, `summary` (counts by confidence and severity, `allowed`, `by_reason`), `files[]` and
 `effective_config` (with `rules_digest`). A finding has `rule_id`, `status` (`new`, `known`,

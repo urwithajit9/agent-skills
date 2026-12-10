@@ -1,6 +1,6 @@
 # evnx convert - targets and rules
 
-**Written against evnx 0.16.0 - confirm with `evnx convert --help`.** The target list grows
+**Written against evnx 0.16.1 - confirm with `evnx convert --help`.** The target list grows
 between releases; the `--to` line of `evnx convert --help` is authoritative, and
 `evnx commands --json` lists every flag. Docs: https://docs.evnx.dev/cli/commands/convert
 
@@ -23,7 +23,7 @@ everything and writes nothing. `-q` is silent on success.
 `--from json` reads a flat `{"KEY": "value"}` object (every value a string), so
 `convert --to json` and `convert --from json --to dotenv` round-trip names, values and order.
 
-## Targets (0.16.0: 15)
+## Targets (0.16.1: 15)
 
 | `--to` | What you get | Required flags |
 |---|---|---|

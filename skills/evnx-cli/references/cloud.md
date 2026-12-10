@@ -1,6 +1,6 @@
 # evnx cloud, vaults and accounts
 
-**Written against evnx 0.16.0 - confirm with `evnx auth --help`, `evnx vault --help`,
+**Written against evnx 0.16.1 - confirm with `evnx auth --help`, `evnx vault --help`,
 `evnx cloud --help`.** These commands need an evnx account and a connection
 (`network: account` in `evnx commands --json`) and a build with the `cloud` feature.
 Docs: https://docs.evnx.dev/cli/commands/cloud

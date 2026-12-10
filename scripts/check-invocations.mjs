@@ -174,6 +174,8 @@ function check(text, file) {
   const shorts = new Set();
   for (const a of cmd.args || []) {
     if (a.long) longs.add(a.long);
+    // evnx 0.16.1+: other --long spellings clap accepts (`vault revoke --with`).
+    for (const l of a.long_aliases || []) longs.add(l);
     if (a.short) shorts.add(a.short);
   }
   const removed = new Map((cmd.removed || []).map((r) => [r.old, r.new]));
